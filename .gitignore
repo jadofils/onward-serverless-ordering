@@ -1,0 +1,19 @@
+# Build and local tooling
+.aws-sam/
+.venv/
+__pycache__/
+.pytest_cache/
+packaged-*.yaml
+
+# Generated at build time by frontend/write-config.mjs (Amplify)
+frontend/config.js
+
+# Never commit credentials or local environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Editors
+.vscode/
+.idea/

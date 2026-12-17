@@ -1,0 +1,37 @@
+# SAM CLI configuration: two environments from the same template, in two Regions.
+#   test -> eu-west-1 (Ireland)    : deployed
+#   prod -> eu-central-1 (Frankfurt): ready, not deployed (same template, no edits)
+#
+# Personal values (rider emails, alert email) are never stored here. They are passed at deploy
+# time: by scripts/deploy.sh locally, or from GitHub repository variables in the pipeline.
+version = 0.1
+
+[default.global.parameters]
+beta_features = false
+
+[default.build.parameters]
+cached = true
+parallel = true
+
+[default.validate.parameters]
+lint = true
+
+[test.deploy.parameters]
+stack_name = "onward-test-ordering"
+region = "eu-west-1"
+capabilities = "CAPABILITY_IAM CAPABILITY_AUTO_EXPAND"
+resolve_s3 = true
+s3_prefix = "onward-test-ordering"
+confirm_changeset = true
+fail_on_empty_changeset = false
+tags = "Project=\"onward\" Owner=\"Jado Fils SEZIKEYE\" Environment=\"test\""
+
+[prod.deploy.parameters]
+stack_name = "onward-prod-ordering"
+region = "eu-central-1"
+capabilities = "CAPABILITY_IAM CAPABILITY_AUTO_EXPAND"
+resolve_s3 = true
+s3_prefix = "onward-prod-ordering"
+confirm_changeset = true
+fail_on_empty_changeset = false
+tags = "Project=\"onward\" Owner=\"Jado Fils SEZIKEYE\" Environment=\"prod\""

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Scripts and styles only from this site; the page talks only to AWS (API, Cognito, S3 upload). -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https://*.amazonaws.com https://*.amazoncognito.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Onward: order to doorstep</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <strong>Onward</strong>
+    <span id="env" class="tag"></span>
+    <span class="spacer"></span>
+    <span id="who" class="muted"></span>
+    <button id="signOut" type="button" hidden>Sign out</button>
+  </header>
+
+  <main>
+    <p id="notice" class="notice" hidden></p>
+
+    <!-- Signed out -->
+    <section id="view-signed-out" hidden>
+      <h1>Order to doorstep</h1>
+      <p>Customers: create an account, place orders and follow them until they are delivered.</p>
+      <p>Riders: sign in with the account Onward created for you.</p>
+      <div class="row">
+        <button id="signIn" type="button">Sign in</button>
+        <button id="signUp" type="button" class="secondary">Create a customer account</button>
+      </div>
+      <p class="muted small">Rider accounts cannot be created here. Onward creates them for its riders.</p>
+    </section>
+
+    <!-- Customer -->
+    <section id="view-customer" hidden>
+      <h1>My orders</h1>
+      <form id="orderForm" class="card">
+        <h2>Place an order</h2>
+        <label>What should we deliver?
+          <input id="description" maxlength="200" required placeholder="e.g. 2 boxes of shoes">
+        </label>
+        <label>Delivery address
+          <input id="address" maxlength="300" required placeholder="e.g. 12 Ring Road, Accra">
+        </label>
+        <button type="submit">Place order</button>
+      </form>
+      <div class="row between">
+        <h2>Orders</h2>
+        <button id="refreshOrders" type="button" class="secondary">Refresh</button>
+      </div>
+      <table>
+        <thead><tr><th>Item</th><th>Address</th><th>Placed</th><th>Status</th></tr></thead>
+        <tbody id="orders"></tbody>
+      </table>
+    </section>
+
+    <!-- Rider -->
+    <section id="view-rider" hidden>
+      <div class="row between">
+        <h1>Open orders</h1>
+        <button id="refreshDeliveries" type="button" class="secondary">Refresh</button>
+      </div>
+      <p class="muted small">Take a photo of the parcel at the door, then complete the delivery.</p>
+      <div id="deliveries"></div>
+    </section>
+
+    <!-- Signed in, but no role (should not happen) -->
+    <section id="view-no-role" hidden>
+      <h1>No role yet</h1>
+      <p>Your account is not a customer or rider account. Sign out and sign in again, or contact Onward.</p>
+    </section>
+  </main>
+
+  <template id="delivery-card">
+    <div class="card delivery">
+      <div class="item"></div>
+      <div class="muted address"></div>
+      <div class="muted small placed"></div>
+      <div class="row">
+        <input type="file" accept="image/jpeg,image/png,image/webp,image/heic" capture="environment">
+        <button type="button">Complete delivery</button>
+      </div>
+      <div class="small state"></div>
+    </div>
+  </template>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
