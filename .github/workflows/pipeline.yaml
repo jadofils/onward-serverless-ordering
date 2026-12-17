@@ -121,7 +121,6 @@ jobs:
   deploy-test:
     needs: [build-and-package]
     runs-on: ubuntu-latest
-    environment: test
     steps:
       - uses: actions/checkout@v4
       - uses: aws-actions/setup-sam@v2
@@ -156,7 +155,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.deploy-prod
     needs: [deploy-test]
     runs-on: ubuntu-latest
-    environment: prod   # add required reviewers to this GitHub environment for a manual approval
+    # No GitHub environment here: it would change the OIDC subject to ...:environment:prod.
+    # The gate is the manual run with deploy-prod=true.
     steps:
       - uses: actions/checkout@v4
       - uses: aws-actions/setup-sam@v2

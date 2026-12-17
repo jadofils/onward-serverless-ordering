@@ -47,6 +47,8 @@ rider ─► API ─► Deliveries table ─stream/pipe─► OrderDelivered ─
 
 ### One-time setup per Region
 
+> **Credentials:** run the setup with standard temporary credentials, from IAM Identity Center (`aws configure sso`) or an assumed role. CloudFormation can't create resources with `aws login` console-session credentials: every resource fails with "The security token included in the request is invalid". After setup, the GitHub pipeline deploys with its own OIDC role.
+
 1. **GitHub token for Amplify.** Create a fine-grained GitHub token with read-only access to this repository (Contents and Metadata: read; Webhooks: read and write, so Amplify can build on push). Store it **without writing it to a file or to Git**:
 
    ```bash
